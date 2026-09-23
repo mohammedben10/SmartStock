@@ -1,0 +1,15 @@
+[project]
+name = "smartstock"
+version = "0.1.0"
+description = "AI-powered inventory & sales management platform"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "psycopg[binary]",
+    "python-dotenv",
+    "pydantic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
