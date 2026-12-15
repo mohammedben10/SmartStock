@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SmartStock Console</title>
-<meta name="description" content="SmartStock â€” inventory, orders and sales analytics console." />
+<meta name="description" content="SmartStock — inventory, orders and sales analytics console." />
 <style>
   :root {
     --bg: #080c11;
@@ -150,34 +150,34 @@
       <div class="logo">SS</div>
       <div>
         <h1>SmartStock Console</h1>
-        <p>Inventory, orders &amp; sales analytics Â· FastAPI + PostgreSQL</p>
+        <p>Inventory, orders &amp; sales analytics · FastAPI + PostgreSQL</p>
       </div>
     </div>
     <div class="header-right">
-      <span class="pill"><span class="dot" id="healthDot"></span><span id="healthText">Checking APIâ€¦</span></span>
-      <a class="btn" href="/docs" target="_blank" rel="noopener">API docs â†—</a>
+      <span class="pill"><span class="dot" id="healthDot"></span><span id="healthText">Checking API…</span></span>
+      <a class="btn" href="/docs" target="_blank" rel="noopener">API docs ↗</a>
     </div>
   </header>
 
   <section class="kpis" aria-label="Key metrics">
     <div class="kpi">
       <div class="label">Products</div>
-      <div class="value" id="kpiProducts">â€”</div>
+      <div class="value" id="kpiProducts">—</div>
       <div class="sub">active catalog items</div>
     </div>
     <div class="kpi alert">
-      <div class="label">Low stock â‰¤ 5</div>
-      <div class="value" id="kpiLow">â€”</div>
+      <div class="label">Low stock ≤ 5</div>
+      <div class="value" id="kpiLow">—</div>
       <div class="sub">need replenishment</div>
     </div>
     <div class="kpi">
       <div class="label">Orders placed</div>
-      <div class="value" id="kpiOrders">â€”</div>
+      <div class="value" id="kpiOrders">—</div>
       <div class="sub">all-time transactions</div>
     </div>
     <div class="kpi good">
       <div class="label">Lifetime revenue</div>
-      <div class="value" id="kpiRevenue">â€”</div>
+      <div class="value" id="kpiRevenue">—</div>
       <div class="sub">from recorded order lines</div>
     </div>
   </section>
@@ -191,7 +191,7 @@
           <span id="inventoryCount"></span>
         </div>
         <div style="padding: 12px 18px 0;">
-          <input id="search" type="search" placeholder="Filter products by nameâ€¦" aria-label="Filter products" />
+          <input id="search" type="search" placeholder="Filter products by name…" aria-label="Filter products" />
         </div>
         <div class="scroll" style="margin-top: 8px;">
           <table>
@@ -199,7 +199,7 @@
               <tr><th style="width:56px;">ID</th><th>Product</th><th class="num">Price</th><th class="num">Stock</th><th style="width:130px;">Status</th></tr>
             </thead>
             <tbody id="productsBody">
-              <tr><td colspan="5" class="loading">Loading productsâ€¦</td></tr>
+              <tr><td colspan="5" class="loading">Loading products…</td></tr>
             </tbody>
           </table>
         </div>
@@ -231,7 +231,7 @@
       <section class="card">
         <div class="card-head">
           <h2>New order</h2>
-          <span>POST /orders Â· row-locked stock</span>
+          <span>POST /orders · row-locked stock</span>
         </div>
         <div class="card-body">
           <form id="orderForm" autocomplete="off">
@@ -261,24 +261,24 @@
           <span>by revenue</span>
         </div>
         <div class="card-body">
-          <div class="bars" id="topBars"><div class="loading">Loading analyticsâ€¦</div></div>
+          <div class="bars" id="topBars"><div class="loading">Loading analytics…</div></div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-head">
           <h2>Low stock alerts</h2>
-          <span>threshold â‰¤ 5</span>
+          <span>threshold ≤ 5</span>
         </div>
         <div class="card-body">
-          <div class="low-list" id="lowList"><div class="loading">Loading alertsâ€¦</div></div>
+          <div class="low-list" id="lowList"><div class="loading">Loading alerts…</div></div>
         </div>
       </section>
     </div>
   </div>
 
   <div class="footer">
-    <span>SmartStock API v0.2 Â· transactional inventory management</span>
+    <span>SmartStock API v0.2 · transactional inventory management</span>
     <span>Data shown is live from PostgreSQL</span>
   </div>
 </div>
@@ -325,14 +325,14 @@ function renderProducts() {
     </tr>`).join("");
   const sel = $("orderProduct");
   const current = sel.value;
-  sel.innerHTML = state.products.map(p => `<option value="${p.id}">${escapeHtml(p.name)} â€” ${p.quantity} in stock</option>`).join("");
+  sel.innerHTML = state.products.map(p => `<option value="${p.id}">${escapeHtml(p.name)} — ${p.quantity} in stock</option>`).join("");
   if (current && state.products.some(p => String(p.id) === current)) sel.value = current;
 }
 
 function renderCustomers() {
   const sel = $("customer");
   const current = sel.value;
-  sel.innerHTML = state.customers.map(c => `<option value="${c.id}">${escapeHtml(c.name)} Â· ${escapeHtml(c.email)}</option>`).join("");
+  sel.innerHTML = state.customers.map(c => `<option value="${c.id}">${escapeHtml(c.name)} · ${escapeHtml(c.email)}</option>`).join("");
   if (current && state.customers.some(c => String(c.id) === current)) sel.value = current;
 }
 
@@ -347,7 +347,7 @@ async function loadAll() {
       api("/analytics/top-selling?limit=5"), api("/products/low-stock?threshold=5"), api("/health")
     ]);
     state.products = products; state.customers = customers;
-    $("healthDot").classList.remove("bad"); $("healthText").textContent = "API healthy Â· DB connected";
+    $("healthDot").classList.remove("bad"); $("healthText").textContent = "API healthy · DB connected";
     $("kpiProducts").textContent = summary.total_products;
     $("kpiLow").textContent = summary.low_stock_products_count;
     $("kpiOrders").textContent = Number(summary.total_orders_placed).toLocaleString("en-US");
@@ -365,7 +365,7 @@ function renderTop(items) {
   const max = Math.max(...items.map(i => Number(i.total_revenue)));
   $("topBars").innerHTML = items.map(i => `
     <div class="bar-item">
-      <div class="bar-top"><b>${escapeHtml(i.product_name)}</b><span>${i.total_units_sold} units Â· ${money(i.total_revenue)}</span></div>
+      <div class="bar-top"><b>${escapeHtml(i.product_name)}</b><span>${i.total_units_sold} units · ${money(i.total_revenue)}</span></div>
       <div class="bar-track"><div class="bar-fill" style="width:${Math.max(6, (Number(i.total_revenue) / max) * 100).toFixed(1)}%"></div></div>
     </div>`).join("");
 }
@@ -390,7 +390,7 @@ $("productForm").addEventListener("submit", async (e) => {
   try {
     const body = { name: $("pName").value.trim(), price: Number($("pPrice").value), quantity: parseInt($("pQty").value, 10) };
     const created = await api("/products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    notify($("productNotice"), `Created â€œ${created.name}â€ (#${created.id}) with ${created.quantity} units in stock.`, true);
+    notify($("productNotice"), `Created “${created.name}” (#${created.id}) with ${created.quantity} units in stock.`, true);
     e.target.reset();
     await loadAll();
   } catch (err) {
@@ -405,7 +405,7 @@ $("orderForm").addEventListener("submit", async (e) => {
   try {
     const body = { customer_id: Number($("customer").value), items: [{ product_id: Number($("orderProduct").value), quantity: parseInt($("orderQty").value, 10) }] };
     const res = await api("/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    notify($("orderNotice"), `Order #${res.order_id} confirmed â€” ${res.message}`, true);
+    notify($("orderNotice"), `Order #${res.order_id} confirmed — ${res.message}`, true);
     $("orderQty").value = 1;
     await loadAll();
   } catch (err) {
