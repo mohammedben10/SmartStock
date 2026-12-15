@@ -1,12 +1,16 @@
 import functools
 import logging
+from pathlib import Path
 from typing import List
 from decimal import Decimal
 from fastapi import FastAPI, HTTPException, Query, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from psycopg import errors
 
 from database import get_db_connection
 from models import (
+    CustomerResponse,
     InventorySummary,
     LowStockProduct,
     OrderDetailResponse,
@@ -20,11 +24,25 @@ from models import (
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+
 app = FastAPI(
     title="SmartStock API",
     version="0.2.0",
     description="A robust inventory & sales order management API built with FastAPI and PostgreSQL.",
 )
+
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def serve_console():
+    """Serve the SmartStock browser console (inventory, orders, analytics)."""
+    index_file = STATIC_DIR / "index.html"
+    if index_file.exists():
+        return FileResponse(str(index_file))
+    return {"service": "SmartStock API", "docs": "/docs", "health": "/health"}
 
 
 def log_call(func):
@@ -52,6 +70,19 @@ def health_check():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database connection unavailable",
         )
+
+
+# ==========================================
+# CUSTOMERS ENDPOINTS
+# ==========================================
+
+@app.get("/customers", response_model=List[CustomerResponse], tags=["Customers"])
+def get_customers():
+    """Retrieve all registered customers (used by the console order form)."""
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT id, name, email FROM customers ORDER BY id ASC;")
+            return cur.fetchall()
 
 
 # ==========================================

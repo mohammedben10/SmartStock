@@ -65,3 +65,10 @@ class InventorySummary(BaseModel):
     low_stock_products_count: int
     total_orders_placed: int
     total_revenue: Decimal
+
+
+# --- Customer Schemas ---
+class CustomerResponse(BaseModel):
+    id: int
+    name: str
+    email: str
